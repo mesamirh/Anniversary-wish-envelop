@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Get DOM elements
   const envelope = document.querySelector(".envelope");
   const horizontalRibbon = document.getElementById("horizontal-ribbon");
   const verticalRibbon = document.getElementById("vertical-ribbon");
@@ -7,29 +6,23 @@ document.addEventListener("DOMContentLoaded", function () {
   const popupOverlay = document.getElementById("popup-overlay");
   const popupCard = document.getElementById("popup-card");
   const closeBtn = document.getElementById("close-btn");
-  
-  // Get ribbon bow elements
+
   const ribbonBows = document.querySelectorAll(".ribbon-bow");
 
-  // State variables
   let horizontalRibbonRemoved = false;
   let verticalRibbonRemoved = false;
   let isAnimating = false;
 
-  // Add click event to envelope
   envelope.addEventListener("click", handleEnvelopeClick);
 
-  // Add click event to close button
   closeBtn.addEventListener("click", closePopup);
 
-  // Add click event to popup overlay (to close when clicking outside)
   popupOverlay.addEventListener("click", function (e) {
     if (e.target === popupOverlay) {
       closePopup();
     }
   });
 
-  // Add keyboard event for ESC key
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && popupOverlay.classList.contains("show")) {
       closePopup();
@@ -48,7 +41,6 @@ document.addEventListener("DOMContentLoaded", function () {
       removeRibbon(verticalRibbon, "vertical");
       verticalRibbonRemoved = true;
     } else {
-      // Both ribbons removed, show popup
       showPopup();
     }
   }
@@ -56,30 +48,31 @@ document.addEventListener("DOMContentLoaded", function () {
   function removeRibbon(ribbon, direction) {
     isAnimating = true;
 
-    // Add disappear class for animation
     ribbon.classList.add("disappear");
 
-    // Remove corresponding ribbon bows
     if (direction === "horizontal") {
       ribbon.style.transform = "translateY(-50%) scaleX(0) rotateZ(90deg)";
-      // Hide top and bottom bows
-      document.getElementById("ribbon-bow-top").style.transform = "translateX(-50%) scale(0)";
-      document.getElementById("ribbon-bow-bottom").style.transform = "translateX(-50%) scale(0)";
+
+      document.getElementById("ribbon-bow-top").style.transform =
+        "translateX(-50%) scale(0)";
+      document.getElementById("ribbon-bow-bottom").style.transform =
+        "translateX(-50%) scale(0)";
       addSparkleEffect(ribbon);
     } else {
       ribbon.style.transform = "translateX(-50%) scaleY(0) rotateZ(90deg)";
-      // Hide left and right bows
-      document.getElementById("ribbon-bow-left").style.transform = "translateY(-50%) rotate(90deg) scale(0)";
-      document.getElementById("ribbon-bow-right").style.transform = "translateY(-50%) rotate(90deg) scale(0)";
+
+      document.getElementById("ribbon-bow-left").style.transform =
+        "translateY(-50%) rotate(90deg) scale(0)";
+      document.getElementById("ribbon-bow-right").style.transform =
+        "translateY(-50%) rotate(90deg) scale(0)";
       addSparkleEffect(ribbon);
     }
 
-    // Reset animation flag after animation completes
     setTimeout(() => {
       isAnimating = false;
-      // Hide the ribbon completely
+
       ribbon.style.display = "none";
-      // Hide the corresponding bows
+
       if (direction === "horizontal") {
         document.getElementById("ribbon-bow-top").style.display = "none";
         document.getElementById("ribbon-bow-bottom").style.display = "none";
@@ -89,7 +82,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }, 600);
 
-    // Add gentle shake to center flower
     centerFlower.style.animation =
       "centerBloom 0.5s ease-in-out, gentleShake 0.8s ease-in-out";
 
@@ -99,7 +91,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function addSparkleEffect(element) {
-    // Create temporary sparkle elements
     for (let i = 0; i < 6; i++) {
       const sparkle = document.createElement("div");
       sparkle.className = "sparkle";
@@ -114,7 +105,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 animation: sparkleAnimation 1s ease-out forwards;
             `;
 
-      // Position sparkles around the ribbon
       const rect = element.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
@@ -124,7 +114,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       document.body.appendChild(sparkle);
 
-      // Remove sparkle after animation
       setTimeout(() => {
         if (sparkle.parentNode) {
           sparkle.parentNode.removeChild(sparkle);
@@ -136,13 +125,11 @@ document.addEventListener("DOMContentLoaded", function () {
   function showPopup() {
     isAnimating = true;
 
-    // Add entrance animation to center flower
     centerFlower.style.animation = "centerBloomOpen 1s ease-out";
 
     setTimeout(() => {
       popupOverlay.classList.add("show");
 
-      // Add entrance sound effect simulation (visual feedback)
       addPopupEntranceEffect();
 
       setTimeout(() => {
@@ -154,14 +141,12 @@ document.addEventListener("DOMContentLoaded", function () {
   function closePopup() {
     popupOverlay.classList.remove("show");
 
-    // Reset center flower animation
     setTimeout(() => {
       centerFlower.style.animation = "centerBloom 3s ease-in-out infinite";
     }, 500);
   }
 
   function addPopupEntranceEffect() {
-    // Create floating hearts/petals effect
     for (let i = 0; i < 12; i++) {
       const petal = document.createElement("div");
       petal.className = "floating-petal";
@@ -178,14 +163,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 }s ease-out forwards;
             `;
 
-      // Start from center and spread outward
       petal.style.left = "50%";
       petal.style.top = "50%";
       petal.style.transform = "translate(-50%, -50%)";
 
       document.body.appendChild(petal);
 
-      // Remove petal after animation
       setTimeout(() => {
         if (petal.parentNode) {
           petal.parentNode.removeChild(petal);
@@ -194,7 +177,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Add dynamic CSS animations
   const style = document.createElement("style");
   style.textContent = `
         @keyframes sparkleAnimation {
@@ -250,7 +232,6 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
   document.head.appendChild(style);
 
-  // Add hover effects for better interactivity
   envelope.addEventListener("mouseenter", function () {
     if (!isAnimating) {
       this.style.transform = "scale(1.05)";
@@ -265,7 +246,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Add subtle parallax effect to corner flowers on mouse move
   document.addEventListener("mousemove", function (e) {
     const flowers = document.querySelectorAll(".corner-flower");
     const centerX = window.innerWidth / 2;
@@ -283,9 +263,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Add loading animation
   window.addEventListener("load", function () {
-    // Animate corner flowers entrance
     const cornerFlowers = document.querySelectorAll(".corner-flower");
     cornerFlowers.forEach((flower, index) => {
       flower.style.opacity = "0";
@@ -298,7 +276,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }, 200 * (index + 1));
     });
 
-    // Animate envelope entrance
     envelope.style.opacity = "0";
     envelope.style.transform = "scale(0.8) translateY(50px)";
 

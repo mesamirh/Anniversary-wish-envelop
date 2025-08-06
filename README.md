@@ -6,7 +6,7 @@ An elegant animated envelope greeting card created with pure HTML, CSS, and Java
 
 - **Vintage Design**: Sepia-toned color palette with soft beige and brown tones
 - **Interactive Envelope**: Click to remove ribbons and reveal the anniversary message
-- **Smooth Animations**: 
+- **Smooth Animations**:
   - Gently pulsing center flower
   - Floating corner decorations
   - Ribbon removal animations
@@ -48,9 +48,8 @@ This greeting card works in all modern browsers that support CSS3 animations and
 ## Customization
 
 You can easily customize:
+
 - Colors in `styles.css` (search for color values like `#c69c6d`)
 - Animation timing and effects
 - The anniversary message in `index.html`
 - Flower designs and decorations
-
-Created with ❤️ for celebrating special moments together.
