@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anniversary Greeting Card</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Caveat:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Corner Flowers -->
+      <div class="corner-flower top-left">
+        <div class="flower">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="center"></div>
+        </div>
+        <div class="leaves">
+          <div class="leaf leaf-1"></div>
+          <div class="leaf leaf-2"></div>
+        </div>
+      </div>
+
+      <div class="corner-flower top-right">
+        <div class="flower">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="center"></div>
+        </div>
+        <div class="leaves">
+          <div class="leaf leaf-1"></div>
+          <div class="leaf leaf-2"></div>
+        </div>
+      </div>
+
+      <div class="corner-flower bottom-left">
+        <div class="flower">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="center"></div>
+        </div>
+        <div class="leaves">
+          <div class="leaf leaf-1"></div>
+          <div class="leaf leaf-2"></div>
+        </div>
+      </div>
+
+      <div class="corner-flower bottom-right">
+        <div class="flower">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="center"></div>
+        </div>
+        <div class="leaves">
+          <div class="leaf leaf-1"></div>
+          <div class="leaf leaf-2"></div>
+        </div>
+      </div>
+
+      <!-- Envelope -->
+      <div class="envelope-container">
+        <div class="envelope">
+          <!-- Envelope Base -->
+          <div class="envelope-base"></div>
+
+          <!-- Ribbons -->
+          <div class="ribbon horizontal" id="horizontal-ribbon"></div>
+          <div class="ribbon vertical" id="vertical-ribbon"></div>
+
+          <!-- Center Flower -->
+          <div class="center-flower" id="center-flower">
+            <div class="flower-bloom">
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="center"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popup Message -->
+      <div class="popup-overlay" id="popup-overlay">
+        <div class="popup-card" id="popup-card">
+          <div class="popup-content">
+            <h1>Happy Anniversary!</h1>
+            <p>
+              Celebrating another year of love, laughter, and beautiful memories
+              together.
+            </p>
+            <div class="popup-flower">
+              <div class="flower-small">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+              </div>
+            </div>
+            <button class="close-btn" id="close-btn">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

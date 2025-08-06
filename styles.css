@@ -1,0 +1,559 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Caveat", cursive;
+  background: linear-gradient(135deg, #fdf1db 0%, #f5e8c8 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Corner Flowers */
+.corner-flower {
+  position: absolute;
+  z-index: 1;
+}
+
+.corner-flower.top-left {
+  top: 40px;
+  left: 40px;
+  animation: floatTopLeft 6s ease-in-out infinite;
+}
+
+.corner-flower.top-right {
+  top: 40px;
+  right: 40px;
+  animation: floatTopRight 5s ease-in-out infinite;
+}
+
+.corner-flower.bottom-left {
+  bottom: 40px;
+  left: 40px;
+  animation: floatBottomLeft 7s ease-in-out infinite;
+}
+
+.corner-flower.bottom-right {
+  bottom: 40px;
+  right: 40px;
+  animation: floatBottomRight 5.5s ease-in-out infinite;
+}
+
+/* Flower Styles */
+.flower {
+  position: relative;
+  width: 50px;
+  height: 50px;
+}
+
+.flower .petal {
+  position: absolute;
+  width: 18px;
+  height: 30px;
+  background: linear-gradient(145deg, #e8d5b7 0%, #c69c6d 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 1px solid #c69c6d;
+  transform-origin: center bottom;
+}
+
+.flower .petal:nth-child(1) {
+  top: 8px;
+  left: 16px;
+  transform: rotate(0deg);
+}
+
+.flower .petal:nth-child(2) {
+  top: 12px;
+  left: 25px;
+  transform: rotate(72deg);
+}
+
+.flower .petal:nth-child(3) {
+  top: 20px;
+  left: 25px;
+  transform: rotate(144deg);
+}
+
+.flower .petal:nth-child(4) {
+  top: 20px;
+  left: 7px;
+  transform: rotate(216deg);
+}
+
+.flower .petal:nth-child(5) {
+  top: 12px;
+  left: 7px;
+  transform: rotate(288deg);
+}
+
+.flower .center {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #d4b896 0%, #b8956f 100%);
+  border-radius: 50%;
+  border: 1px solid #a8855c;
+}
+
+/* Leaves */
+.leaves {
+  position: absolute;
+  top: 35px;
+  left: 10px;
+}
+
+.leaf {
+  position: absolute;
+  width: 20px;
+  height: 12px;
+  background: linear-gradient(45deg, #d4c4a0 0%, #c69c6d 100%);
+  border-radius: 0 100% 0 100%;
+  border: 1px solid #c69c6d;
+}
+
+.leaf-1 {
+  transform: rotate(-30deg);
+  left: 5px;
+}
+
+.leaf-2 {
+  transform: rotate(30deg);
+  left: 15px;
+}
+
+/* Floating Animations */
+@keyframes floatTopLeft {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(5px, -3px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-3px, 5px) rotate(-0.5deg);
+  }
+  75% {
+    transform: translate(3px, 2px) rotate(0.5deg);
+  }
+}
+
+@keyframes floatTopRight {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(-4px, 3px) rotate(-1deg);
+  }
+  66% {
+    transform: translate(2px, -5px) rotate(0.5deg);
+  }
+}
+
+@keyframes floatBottomLeft {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate(6px, -2px) rotate(1.5deg);
+  }
+  80% {
+    transform: translate(-2px, 4px) rotate(-0.5deg);
+  }
+}
+
+@keyframes floatBottomRight {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate(-5px, -4px) rotate(-1deg);
+  }
+  70% {
+    transform: translate(4px, 3px) rotate(1deg);
+  }
+}
+
+/* Envelope Container */
+.envelope-container {
+  position: relative;
+  z-index: 10;
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.02);
+}
+
+/* Envelope Base */
+.envelope-base {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #f0e4cd 0%, #e8d5b7 50%, #ddc7a3 100%);
+  border: 3px solid #c69c6d;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 10px rgba(198, 156, 109, 0.3),
+    0 8px 25px rgba(198, 156, 109, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.envelope-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(198, 156, 109, 0.05) 10px,
+    rgba(198, 156, 109, 0.05) 20px
+  );
+}
+
+/* Ribbons */
+.ribbon {
+  position: absolute;
+  background: linear-gradient(90deg, #c69c6d 0%, #b8956f 50%, #c69c6d 100%);
+  border: 1px solid #a8855c;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+  box-shadow: 0 2px 8px rgba(168, 133, 92, 0.3);
+}
+
+.ribbon.horizontal {
+  width: 100%;
+  height: 8px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.ribbon.vertical {
+  width: 8px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.ribbon.disappear {
+  transform: scale(0) rotate(180deg);
+  opacity: 0;
+}
+
+/* Center Flower */
+.center-flower {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  animation: centerBloom 3s ease-in-out infinite;
+}
+
+.flower-bloom {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.flower-bloom .petal {
+  position: absolute;
+  width: 22px;
+  height: 35px;
+  background: linear-gradient(145deg, #f0e4cd 0%, #e8d5b7 50%, #c69c6d 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 2px solid #c69c6d;
+  transform-origin: center bottom;
+  box-shadow: 0 2px 6px rgba(198, 156, 109, 0.3);
+}
+
+.flower-bloom .petal:nth-child(1) {
+  top: 10px;
+  left: 19px;
+  transform: rotate(0deg);
+}
+
+.flower-bloom .petal:nth-child(2) {
+  top: 15px;
+  left: 30px;
+  transform: rotate(72deg);
+}
+
+.flower-bloom .petal:nth-child(3) {
+  top: 25px;
+  left: 30px;
+  transform: rotate(144deg);
+}
+
+.flower-bloom .petal:nth-child(4) {
+  top: 25px;
+  left: 8px;
+  transform: rotate(216deg);
+}
+
+.flower-bloom .petal:nth-child(5) {
+  top: 15px;
+  left: 8px;
+  transform: rotate(288deg);
+}
+
+.flower-bloom .center {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle, #d4b896 0%, #b8956f 50%, #a8855c 100%);
+  border-radius: 50%;
+  border: 2px solid #a8855c;
+  box-shadow: inset 0 1px 3px rgba(168, 133, 92, 0.5);
+}
+
+@keyframes centerBloom {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Popup Styles */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(198, 156, 109, 0.4);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.popup-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup-card {
+  background: linear-gradient(145deg, #fdf1db 0%, #f0e4cd 100%);
+  border: 3px solid #c69c6d;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(198, 156, 109, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: scale(0.7) translateY(50px);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.popup-overlay.show .popup-card {
+  transform: scale(1) translateY(0);
+}
+
+.popup-content h1 {
+  font-family: "Dancing Script", cursive;
+  font-size: 3rem;
+  color: #8b6f3e;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px rgba(198, 156, 109, 0.3);
+}
+
+.popup-content p {
+  font-size: 1.3rem;
+  color: #a8855c;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.popup-flower {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.flower-small {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  animation: gentleSpin 8s linear infinite;
+}
+
+.flower-small .petal {
+  position: absolute;
+  width: 14px;
+  height: 24px;
+  background: linear-gradient(145deg, #e8d5b7 0%, #c69c6d 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 1px solid #c69c6d;
+  transform-origin: center bottom;
+}
+
+.flower-small .petal:nth-child(1) {
+  top: 6px;
+  left: 13px;
+  transform: rotate(0deg);
+}
+
+.flower-small .petal:nth-child(2) {
+  top: 10px;
+  left: 20px;
+  transform: rotate(72deg);
+}
+
+.flower-small .petal:nth-child(3) {
+  top: 16px;
+  left: 20px;
+  transform: rotate(144deg);
+}
+
+.flower-small .petal:nth-child(4) {
+  top: 16px;
+  left: 6px;
+  transform: rotate(216deg);
+}
+
+.flower-small .petal:nth-child(5) {
+  top: 10px;
+  left: 6px;
+  transform: rotate(288deg);
+}
+
+.flower-small .center {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #d4b896 0%, #b8956f 100%);
+  border-radius: 50%;
+  border: 1px solid #a8855c;
+}
+
+@keyframes gentleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.close-btn {
+  background: linear-gradient(145deg, #e8d5b7 0%, #c69c6d 100%);
+  border: 2px solid #c69c6d;
+  border-radius: 25px;
+  padding: 12px 30px;
+  font-family: "Caveat", cursive;
+  font-size: 1.2rem;
+  color: #8b6f3e;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(198, 156, 109, 0.3);
+}
+
+.close-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(198, 156, 109, 0.4);
+  background: linear-gradient(145deg, #f0e4cd 0%, #e8d5b7 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .envelope {
+    width: 250px;
+    height: 250px;
+  }
+
+  .corner-flower {
+    transform: scale(0.8);
+  }
+
+  .corner-flower.top-left,
+  .corner-flower.top-right {
+    top: 20px;
+  }
+
+  .corner-flower.top-left,
+  .corner-flower.bottom-left {
+    left: 20px;
+  }
+
+  .corner-flower.top-right,
+  .corner-flower.bottom-right {
+    right: 20px;
+  }
+
+  .corner-flower.bottom-left,
+  .corner-flower.bottom-right {
+    bottom: 20px;
+  }
+
+  .popup-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .popup-content p {
+    font-size: 1.1rem;
+  }
+
+  .popup-card {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .envelope {
+    width: 200px;
+    height: 200px;
+  }
+
+  .popup-content h1 {
+    font-size: 2rem;
+  }
+
+  .popup-content p {
+    font-size: 1rem;
+  }
+}
