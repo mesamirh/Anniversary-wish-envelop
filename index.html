@@ -1,127 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anniversary Greeting Card</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Caveat:wght@300;400&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div class="container">
-      <!-- Corner Flowers -->
-      <div class="corner-flower top-left">
-        <div class="flower">
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="center"></div>
-        </div>
-        <div class="leaves">
-          <div class="leaf leaf-1"></div>
-          <div class="leaf leaf-2"></div>
-        </div>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anniversary Greeting Card</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Caveat:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #fdf1db 0%, #f5e8c8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Caveat', cursive;
+      position: relative;
+    }
 
-      <div class="corner-flower top-right">
-        <div class="flower">
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="center"></div>
-        </div>
-        <div class="leaves">
-          <div class="leaf leaf-1"></div>
-          <div class="leaf leaf-2"></div>
-        </div>
-      </div>
+    .box-wrapper {
+      position: relative;
+      width: 320px;
+      height: 250px;
+      background: linear-gradient(145deg, #f8edd9 0%, #f0e4cd 30%, #e8d5b7 70%, #ddc7a3 100%);
+      border-radius: 16px;
+      border: 3px solid #c69c6d;
+      box-shadow: 
+        0 15px 35px rgba(198, 156, 109, 0.3),
+        0 5px 15px rgba(198, 156, 109, 0.2),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
 
-      <div class="corner-flower bottom-left">
-        <div class="flower">
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="center"></div>
-        </div>
-        <div class="leaves">
-          <div class="leaf leaf-1"></div>
-          <div class="leaf leaf-2"></div>
-        </div>
-      </div>
+    .box-wrapper:hover {
+      transform: scale(1.03) translateY(-5px);
+    }
 
-      <div class="corner-flower bottom-right">
-        <div class="flower">
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="petal"></div>
-          <div class="center"></div>
-        </div>
-        <div class="leaves">
-          <div class="leaf leaf-1"></div>
-          <div class="leaf leaf-2"></div>
-        </div>
-      </div>
+    .ribbon-horizontal,
+    .ribbon-vertical {
+      position: absolute;
+      background: linear-gradient(135deg, #d4b896 0%, #c69c6d 50%, #b8956f 100%);
+      border: 2px solid #a8855c;
+      border-radius: 4px;
+      transition: all 1s ease;
+      z-index: 2;
+      box-shadow: 
+        0 4px 12px rgba(168, 133, 92, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
 
-      <!-- Envelope -->
-      <div class="envelope-container">
-        <div class="envelope">
-          <!-- Envelope Base -->
-          <div class="envelope-base"></div>
+    .ribbon-horizontal {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      transform: translateY(-50%);
+    }
 
-          <!-- Ribbons -->
-          <div class="ribbon horizontal" id="horizontal-ribbon"></div>
-          <div class="ribbon vertical" id="vertical-ribbon"></div>
+    .ribbon-vertical {
+      top: 0;
+      left: 50%;
+      width: 14px;
+      height: 100%;
+      transform: translateX(-50%);
+    }
 
-          <!-- Center Flower -->
-          <div class="center-flower" id="center-flower">
-            <div class="flower-bloom">
-              <div class="petal"></div>
-              <div class="petal"></div>
-              <div class="petal"></div>
-              <div class="petal"></div>
-              <div class="petal"></div>
-              <div class="center"></div>
-            </div>
-          </div>
-        </div>
-      </div>
+    .box-open .ribbon-horizontal {
+      transform: translateY(-50%) scaleX(0);
+      opacity: 0;
+    }
 
-      <!-- Popup Message -->
-      <div class="popup-overlay" id="popup-overlay">
-        <div class="popup-card" id="popup-card">
-          <div class="popup-content">
-            <h1>Happy Anniversary!</h1>
-            <p>
-              Celebrating another year of love, laughter, and beautiful memories
-              together.
-            </p>
-            <div class="popup-flower">
-              <div class="flower-small">
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="center"></div>
-              </div>
-            </div>
-            <button class="close-btn" id="close-btn">Close</button>
-          </div>
-        </div>
-      </div>
+    .box-open .ribbon-vertical {
+      transform: translateX(-50%) scaleY(0);
+      opacity: 0;
+    }
+
+    .flower-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      z-index: 3;
+      animation: bloom 3s infinite ease-in-out;
+    }
+
+    .flower-center img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: 
+        sepia(65%) 
+        saturate(45%) 
+        hue-rotate(20deg) 
+        brightness(0.95) 
+        contrast(1.15) 
+        drop-shadow(0 0 8px rgba(198, 156, 109, 0.4));
+      border-radius: 50%;
+      box-shadow: 
+        0 8px 20px rgba(198, 156, 109, 0.4),
+        0 4px 12px rgba(168, 133, 92, 0.3),
+        0 0 0 4px rgba(255, 255, 255, 0.3),
+        0 0 0 8px rgba(198, 156, 109, 0.15);
+    }
+
+    @keyframes bloom {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    .flower {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at center, #e8d5b7, #c69c6d);
+      border-radius: 50%;
+      border: 2px solid #b8956f;
+      box-shadow: 
+        0 4px 12px rgba(198, 156, 109, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2);
+      animation: float 4s ease-in-out infinite;
+      opacity: 0.9;
+      z-index: 1;
+    }
+
+    .flower.tl { top: -30px; left: -30px; }
+    .flower.tr { top: -30px; right: -30px; animation-delay: 1s; }
+    .flower.bl { bottom: -30px; left: -30px; animation-delay: 2s; }
+    .flower.br { bottom: -30px; right: -30px; animation-delay: 3s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+
+    /* Popup Page */
+    .popup {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(253, 241, 219, 0.95);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.9);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      z-index: 10;
+    }
+
+    .popup.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .popup-content {
+      background: linear-gradient(145deg, #fdf1db 0%, #f0e4cd 100%);
+      padding: 50px;
+      border-radius: 20px;
+      border: 3px solid #c69c6d;
+      box-shadow: 
+        0 20px 60px rgba(198, 156, 109, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+      position: relative;
+    }
+
+    .popup-content h1 {
+      font-family: "Dancing Script", cursive;
+      font-size: 3rem;
+      color: #8b6f3e;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 2px rgba(198, 156, 109, 0.3);
+    }
+
+    .popup-content p {
+      color: #a8855c;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .popup-flower {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .popup-flower img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      filter: 
+        sepia(70%) 
+        saturate(50%) 
+        hue-rotate(25deg) 
+        brightness(1.0) 
+        contrast(1.2) 
+        drop-shadow(0 0 12px rgba(198, 156, 109, 0.6));
+      border-radius: 50%;
+      animation: gentleSpin 8s linear infinite;
+    }
+
+    @keyframes gentleSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .close-btn {
+      background: linear-gradient(145deg, #e8d5b7 0%, #c69c6d 100%);
+      border: 2px solid #c69c6d;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-family: "Caveat", cursive;
+      font-size: 1.2rem;
+      color: #8b6f3e;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(198, 156, 109, 0.3);
+    }
+
+    .close-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(198, 156, 109, 0.4);
+      background: linear-gradient(145deg, #f0e4cd 0%, #e8d5b7 100%);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .box-wrapper {
+        width: 280px;
+        height: 220px;
+      }
+      
+      .flower-center {
+        width: 70px;
+        height: 70px;
+      }
+
+      .popup-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .popup-content p {
+        font-size: 1.1rem;
+      }
+
+      .popup-content {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .box-wrapper {
+        width: 240px;
+        height: 180px;
+      }
+
+      .flower-center {
+        width: 60px;
+        height: 60px;
+      }
+
+      .popup-content h1 {
+        font-size: 2rem;
+      }
+
+      .popup-content p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Corner Flowers -->
+  <div class="flower tl"></div>
+  <div class="flower tr"></div>
+  <div class="flower bl"></div>
+  <div class="flower br"></div>
+
+  <!-- Gift Box -->
+  <div class="box-wrapper" onclick="openBox(this)">
+    <div class="ribbon-horizontal"></div>
+    <div class="ribbon-vertical"></div>
+    <div class="flower-center">
+      <img src="flower.png" alt="Center Flower">
     </div>
+  </div>
 
-    <script src="script.js"></script>
-  </body>
+  <!-- Hidden Popup Page -->
+  <div class="popup" id="popupPage">
+    <div class="popup-content">
+      <h1>Happy Anniversary!</h1>
+      <p>Celebrating another year of love, laughter, and beautiful memories together.</p>
+      <div class="popup-flower">
+        <img src="flower.png" alt="Anniversary Flower">
+      </div>
+      <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openBox(box) {
+      box.classList.add('box-open');
+
+      setTimeout(() => {
+        document.getElementById('popupPage').classList.add('show');
+      }, 1000); // Wait for ribbon animation
+    }
+
+    function closePopup() {
+      document.getElementById('popupPage').classList.remove('show');
+      // Reset the box after popup closes
+      setTimeout(() => {
+        document.querySelector('.box-wrapper').classList.remove('box-open');
+      }, 600);
+    }
+
+    // Close popup when clicking outside
+    document.getElementById('popupPage').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closePopup();
+      }
+    });
+
+    // Close popup with ESC key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closePopup();
+      }
+    });
+  </script>
+</body>
 </html>

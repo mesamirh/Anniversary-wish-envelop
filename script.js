@@ -7,6 +7,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const popupOverlay = document.getElementById("popup-overlay");
   const popupCard = document.getElementById("popup-card");
   const closeBtn = document.getElementById("close-btn");
+  
+  // Get ribbon bow elements
+  const ribbonBows = document.querySelectorAll(".ribbon-bow");
 
   // State variables
   let horizontalRibbonRemoved = false;
@@ -56,14 +59,18 @@ document.addEventListener("DOMContentLoaded", function () {
     // Add disappear class for animation
     ribbon.classList.add("disappear");
 
-    // Add special animation based on direction
+    // Remove corresponding ribbon bows
     if (direction === "horizontal") {
       ribbon.style.transform = "translateY(-50%) scaleX(0) rotateZ(90deg)";
-      // Add visual feedback
+      // Hide top and bottom bows
+      document.getElementById("ribbon-bow-top").style.transform = "translateX(-50%) scale(0)";
+      document.getElementById("ribbon-bow-bottom").style.transform = "translateX(-50%) scale(0)";
       addSparkleEffect(ribbon);
     } else {
       ribbon.style.transform = "translateX(-50%) scaleY(0) rotateZ(90deg)";
-      // Add visual feedback
+      // Hide left and right bows
+      document.getElementById("ribbon-bow-left").style.transform = "translateY(-50%) rotate(90deg) scale(0)";
+      document.getElementById("ribbon-bow-right").style.transform = "translateY(-50%) rotate(90deg) scale(0)";
       addSparkleEffect(ribbon);
     }
 
@@ -72,6 +79,14 @@ document.addEventListener("DOMContentLoaded", function () {
       isAnimating = false;
       // Hide the ribbon completely
       ribbon.style.display = "none";
+      // Hide the corresponding bows
+      if (direction === "horizontal") {
+        document.getElementById("ribbon-bow-top").style.display = "none";
+        document.getElementById("ribbon-bow-bottom").style.display = "none";
+      } else {
+        document.getElementById("ribbon-bow-left").style.display = "none";
+        document.getElementById("ribbon-bow-right").style.display = "none";
+      }
     }, 600);
 
     // Add gentle shake to center flower
